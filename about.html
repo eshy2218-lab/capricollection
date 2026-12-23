@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Capri Collection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #373449;
+    background: #fffafd;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #373449;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+
+/* BANNER */
+
+.banner {
+    text-align: center;
+    padding: 65px 15px;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+}
+
+.banner h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.banner h1 span {
+    color: #e85b8b;
+}
+
+.banner p {
+    font-size: 16px;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 55px 8%;
+}
+
+.about img {
+    width: 45%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.about-content h2 span {
+    color: #e85b8b;
+}
+
+.about-content p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.about-content button {
+    background: #e85b8b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.about-content button:hover {
+    background: #b51e60;
+}
+
+/* STORY SECTION */
+
+.story {
+    text-align: center;
+    padding: 50px 10%;
+    background: #fff0f4;
+}
+
+.story h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.story h2 span {
+    color: #e85b8b;
+}
+
+.story p {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.9;
+    color: #666;
+}
+
+/* MISSION SECTION */
+
+.mission {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.mission h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.mission h2 span {
+    color: #e85b8b;
+}
+
+.mission-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.mission-box {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #00000012;
+    transition: .3s;
+}
+
+.mission-box:hover {
+    transform: translateY(-7px);
+}
+
+.mission-box .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.mission-box h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+    color: #b51e60;
+}
+
+.mission-box p {
+    color: #777;
+    line-height: 1.7;
+}
+
+/* WHY CHOOSE US */
+
+.why {
+    background: #fff0f4;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.why h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.why h2 span {
+    color: #e85b8b;
+}
+
+.why ul {
+    list-style: none;
+    max-width: 650px;
+    margin: auto;
+    text-align: left;
+}
+
+.why li {
+    background: white;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* GALLERY */
+
+.gallery {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.gallery h2 span {
+    color: #e85b8b;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.04);
+}
+
+/* REVIEWS */
+
+.reviews {
+    padding: 50px 5%;
+    background: #fff0f4;
+    text-align: center;
+}
+
+.reviews h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.reviews h2 span {
+    color: #e85b8b;
+}
+
+.review-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.review-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0001;
+}
+
+.review-box .stars {
+    color: #f5a623;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.review-box p {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.review-box h3 {
+    color: #b51e60;
+}
+
+/* CONTACT BUTTON */
+
+.contact {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.contact h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.contact button {
+    background: #e85b8b;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.contact button:hover {
+    background: #b51e60;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 30px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .mission-container,
+    .review-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:550px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .about {
+        padding: 30px 5%;
+    }
+
+    .about img {
+        height: 250px;
+    }
+
+    .about-content h2 {
+        font-size: 27px;
+    }
+
+    .mission-container,
+    .gallery-container,
+    .review-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-container img {
+        height: 250px;
+    }
+
+}
+
+ .slider{
+    width: 100%;
+    overflow: hidden;
+    margin: 20px auto;
+ }
+  .slider-track{
+                  display: flex;
+                  gap: 15px;
+                  width: min-content;
+                  animation: slide 15s linear  infinite;
+  }
+  .slider-track img{
+                       width: 300px;
+                       height: 200px;
+                       object-fit: cover;
+                       border-radius: 15px;
+
+  }
+  @keyframes slide{
+                        from{transform: translateX(0);}
+                        to{transform: translateX(-50%);}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">
+            Trendy Looks . Everyday Comfort
+        </div>
+    </div>
+
+            <nav>
+            
+        <a href="index.html" class="active">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    </nav>
+</header>
+
+<!-- BANNER -->
+
+<section class="banner">
+
+    <h1>About <span>Capri Collection</span> ❤️</h1>
+
+    <p>Discover Our Story, Passion & Love For Fashion</p>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about">
+
+    <img src="pics2.jfif" alt="Capri Collection Fashion">
+
+    <div class="about-content">
+
+        <h2>Welcome To <span>Our Brand</span></h2>
+
+        <p>
+            Welcome to Capri Collection, your favourite destination
+            for beautiful, stylish and trendy fashion.
+            We believe that every woman deserves to look beautiful
+            and feel confident.
+        </p>
+
+        <p>
+            Our collection is designed to bring you the latest fashion
+            trends with comfort, quality and affordable prices.
+            We love helping our customers express their unique style.
+        </p>
+
+        <button onclick="showMessage()">
+            Learn More
+        </button>
+
+    </div>
+
+</section>
+
+<!-- OUR STORY -->
+
+<section class="story">
+
+    <h2>Our <span>Story</span></h2>
+
+    <p>
+        Capri Collection was created with a passion for fashion
+        and beauty. Our goal is to make fashionable clothing
+        accessible to everyone. We believe fashion is not just
+        about clothes, it is about confidence, personality
+        and expressing yourself. We continuously explore new
+        styles to bring beautiful collections to our customers.
+    </p>
+
+</section>
+
+<!-- MISSION -->
+
+<section class="mission">
+
+    <h2>Our <span>Mission</span></h2>
+
+    <div class="mission-container">
+
+        <div class="mission-box">
+            <div class="icon">❤️</div>
+            <h3>Our Passion</h3>
+            <p>
+                We love fashion and want every customer
+                to feel special and confident.
+            </p>
+        </div>
+
+        <div class="mission-box">
+            <div class="icon">✨</div>
+            <h3>Our Vision</h3>
+            <p>
+                To become a favourite fashion destination
+                with beautiful and trendy collections.
+            </p>
+        </div>
+
+        <div class="mission-box">
+            <div class="icon">👗</div>
+            <h3>Our Goal</h3>
+            <p>
+                To provide stylish, comfortable and
+                affordable fashion for everyone.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why">
+
+    <h2>Why Choose <span>Us?</span></h2>
+
+    <ul>
+        <li>❤️ Beautiful & Trendy Designs</li>
+        <li>✨ Latest Fashion Collections</li>
+        <li>👗 Comfortable Clothing</li>
+        <li>💖 Affordable Prices</li>
+        <li>🌸 Customer Satisfaction</li>
+        <li>⭐ Friendly Customer Support</li>
+    </ul>
+
+</section>
+
+<!-- GALLERY -->
+
+<!-- sliderimage-->
+ <div class="slider">
+    <div class="slider-track">
+    <img src="blak.jfif">
+    <img src="pi (2).jfif">
+    <img src="pio.jfif">
+    <img src="fancy dress.jfif">
+    <img src="pics6.jfif">
+    <img src="ou.jfif">
+
+    </div>
+ </div>
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="reviews">
+
+    <h2>Customer <span>Reviews</span></h2>
+
+    <div class="review-container">
+
+        <div class="review-box">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                Beautiful dresses and amazing designs.
+                I really love this collection!
+            </p>
+
+            <h3>Happy Customer</h3>
+
+        </div>
+
+        <div class="review-box">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                The designs are very stylish and
+                the collection is amazing.
+            </p>
+
+            <h3>Fashion Lover</h3>
+
+        </div>
+
+        <div class="review-box">
+
+            <div class="stars">★★★★★</div>
+
+            <p>
+                I love the beautiful collection.
+                Highly recommended!
+            </p>
+
+            <h3>Valued Customer</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+    <h2>Let's Stay <span>Connected!</span></h2>
+
+    <p>
+        Have questions? We would love to hear from you.
+    </p>
+
+    <button onclick="goToContact()">
+        Contact Us ❤️
+    </button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Capri Collection ❤️</h2>
+
+    <p>Your Style, Your Beauty!</p>
+
+    <p>Thank You For Visiting Us!</p>
+
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showMessage() {
+
+    alert(
+        "Thank you for visiting Capri Collection! ❤️"
+    );
+
+}
+
+function goToContact() {
+
+    window.location.href = "Contact.html";
+
+}
+
+</script>
+
+</body>
+</html>

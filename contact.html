@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & Order | Capri Collection</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    color:#373449;
+    background:#fffafd;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 5%;
+    box-shadow:0 2px 10px #0001;
+    flex-wrap:wrap;
+    gap:15px;
+    background:white;
+}
+
+.logo{
+    font-family:Georgia,serif;
+    font-size:32px;
+    font-style:italic;
+    font-weight:bold;
+    color:#e85b8b;
+}
+
+.logo span{color:#373449}
+
+.tagline{
+    font-size:12px;
+    color:#777;
+    margin-top:5px;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:#373449;
+    font-weight:bold;
+}
+
+nav a:hover,nav a.active{color:#e85b8b}
+
+.banner{
+    text-align:center;
+    padding:55px 15px;
+    background:linear-gradient(120deg,#fff0f4,#f8c9dc);
+}
+
+.banner h1{
+    font-family:Georgia,serif;
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.banner h1 span{color:#e85b8b}
+
+.banner p{
+    color:#62596a;
+    line-height:1.7;
+}
+
+.page-wrap{
+    max-width:1120px;
+    margin:40px auto;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:1.35fr .8fr;
+    gap:28px;
+    align-items:start;
+}
+
+.form-card,.info-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 5px 24px #0000000d;
+    border:1px solid #f5d8e3;
+}
+
+.form-card h2,.info-card h2{
+    font-family:Georgia,serif;
+    color:#b51e60;
+    font-size:27px;
+    margin-bottom:9px;
+}
+
+.intro{
+    color:#777;
+    line-height:1.7;
+    margin-bottom:23px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field.full{grid-column:1/-1}
+
+label{
+    font-size:13px;
+    font-weight:bold;
+    color:#51475b;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #e8c4d2;
+    border-radius:9px;
+    background:#fffafd;
+    color:#373449;
+    font:14px Arial;
+    outline:none;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#e85b8b;
+    box-shadow:0 0 0 3px #e85b8b1a;
+}
+
+textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+/* SELECTED DRESSES */
+
+.cart-summary{
+    display:none;
+    background:#fff5f8;
+    border:1px solid #f2c5d8;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:22px;
+}
+
+.cart-summary h3{
+    color:#b51e60;
+    margin-bottom:14px;
+}
+
+.cart-product{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid #efd6e0;
+}
+
+.cart-product img{
+    width:85px;
+    height:105px;
+    object-fit:cover;
+    border-radius:9px;
+    border:1px solid #e8c4d2;
+    background:#fff;
+}
+
+.cart-product-info{
+    flex:1;
+    line-height:1.7;
+}
+
+.cart-product-info strong{
+    color:#b51e60;
+}
+
+.cart-product-info p{
+    font-size:13px;
+    color:#62596a;
+}
+
+.cart-total{
+    margin-top:14px;
+    text-align:right;
+    font-size:17px;
+    font-weight:bold;
+    color:#b51e60;
+}
+
+.submit-btn{
+    width:100%;
+    border:0;
+    border-radius:28px;
+    padding:15px;
+    background:#e85b8b;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.submit-btn:hover{background:#b51e60}
+
+.small-note{
+    font-size:12px;
+    color:#888;
+    line-height:1.6;
+    margin-top:12px;
+}
+
+.info-card{
+    background:linear-gradient(145deg,#fff0f4,#fff);
+}
+
+.info-item{
+    padding:16px 0;
+    border-bottom:1px solid #f1d6e1;
+    line-height:1.7;
+}
+
+.info-item strong{
+    display:block;
+    color:#b51e60;
+    margin-bottom:4px;
+}
+
+.tag{
+    display:inline-block;
+    background:white;
+    border-radius:20px;
+    padding:8px 12px;
+    margin:5px;
+    color:#9c3e68;
+    font-size:12px;
+}
+
+footer{
+    text-align:center;
+    background:linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding:28px 15px;
+    color:#b51e60;
+    line-height:2;
+    margin-top:30px;
+}
+
+footer h2{
+    font-family:Georgia,serif;
+    font-size:28px;
+}
+
+@media(max-width:760px){
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    nav{justify-content:center;gap:13px}
+
+    .banner h1{font-size:34px}
+
+    .page-wrap{
+        grid-template-columns:1fr;
+        margin:25px auto;
+    }
+
+    .form-card,.info-card{padding:22px}
+}
+
+@media(max-width:480px){
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .cart-product img{
+        width:70px;
+        height:90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">Trendy Looks . Everyday Comfort</div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="cart.html">Cart</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="contact.html" class="active">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Contact <span>& Place Your Order</span> ❤️</h1>
+    <p>We would love to hear from you. Fill in your details to place your order.</p>
+</section>
+
+<main class="page-wrap">
+
+<section class="form-card">
+
+    <h2>Order Information</h2>
+
+    <p class="intro">
+        Please enter your correct details for order confirmation and delivery.
+    </p>
+
+    <!-- SELECTED CART DRESSES -->
+
+    <div class="cart-summary" id="cartSummary">
+        <h3>🛍️ Your Selected Dresses</h3>
+        <div id="cartSummaryItems"></div>
+        <div class="cart-total" id="cartSummaryTotal"></div>
+    </div>
+
+    <form id="orderForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" name="customerName" required placeholder="Your full name">
+            </div>
+
+            <div class="field">
+                <label>WhatsApp / Phone Number *</label>
+                <input type="tel" name="phone" required placeholder="03XXXXXXXXX">
+            </div>
+
+            <div class="field">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com">
+            </div>
+
+            <div class="field">
+                <label>Dress / Product *</label>
+                <select name="product" id="product" required>
+                    <option value="">Select your dress</option>
+                    <option>Casual Dress</option>
+                    <option>Fancy Dress</option>
+                    <option>Formal Wear</option>
+                    <option>Party Wear</option>
+                    <option>Winter Collection</option>
+                    <option>Lawn Collection</option>
+                    <option>Top Jeans</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Size *</label>
+                <select name="size" required>
+                    <option value="">Choose size</option>
+                    <option>Small</option>
+                    <option>Medium</option>
+                    <option>Large</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                    <option>Custom Size</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Color</label>
+                <input type="text" name="color" placeholder="Preferred color">
+            </div>
+
+            <div class="field">
+                <label>Quantity *</label>
+                <input type="number" name="quantity" min="1" value="1" required>
+            </div>
+
+            <div class="field">
+                <label>Where did you find us? *</label>
+                <select name="source" required>
+                    <option value="">Select source</option>
+                    <option>Google Search</option>
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>WhatsApp</option>
+                    <option>Friend / Family</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Complete Delivery Address *</label>
+                <textarea name="address" required placeholder="House number, street, area, city"></textarea>
+            </div>
+
+            <div class="field">
+                <label>City *</label>
+                <input type="text" name="city" required placeholder="Your city">
+            </div>
+
+            <div class="field">
+                <label>Postal Code</label>
+                <input type="text" name="postal" placeholder="Optional">
+            </div>
+
+            <div class="field full">
+                <label>Additional Instructions</label>
+                <textarea name="message" placeholder="Any special request?"></textarea>
+            </div>
+
+        </div>
+
+        <button class="submit-btn" type="submit">
+            Send Order on WhatsApp →
+        </button>
+
+        <p class="small-note">
+            WhatsApp will open with your order details. Please press Send there to submit your order.
+        </p>
+
+    </form>
+</section>
+
+<aside class="info-card">
+
+    <h2>Let's Stay Connected!</h2>
+
+    <p class="intro">
+        Capri Collection — Trendy Looks . Everyday Comfort
+    </p>
+
+    <div class="info-item">
+        <strong>❤️ Order Support</strong>
+        Send your order details through the form. Our team can contact you to confirm your order.
+    </div>
+
+    <div class="info-item">
+        <strong>📦 Before You Order</strong>
+        Please check your dress name, size, quantity and delivery address.
+    </div>
+
+    <div class="info-item">
+        <strong>🔎 Help Us Know You</strong>
+        Tell us where you discovered Capri Collection.
+    </div>
+
+    <div class="info-item">
+        <strong>Our Collections</strong>
+        <span class="tag">Dresses</span>
+        <span class="tag">Party Wear</span>
+        <span class="tag">Casual Wear</span>
+        <span class="tag">Latest Fashion</span>
+    </div>
+
+</aside>
+
+</main>
+
+<footer>
+    <h2>Capri Collection ❤️</h2>
+    <p>Your Style, Your Beauty!</p>
+    <p>Trendy Looks . Everyday Comfort</p>
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* APNA WHATSAPP NUMBER YAHAN LIKHEIN */
+const BUSINESS_WHATSAPP_NUMBER = "92XXXXXXXXXX";
+
+const CART_KEY = "cart";
+
+let selectedCart = [];
+
+try {
+    selectedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+} catch(error) {
+    selectedCart = [];
+}
+
+/* SHOW CART DRESSES WITH PICTURES */
+
+const summaryBox = document.getElementById("cartSummary");
+const summaryItems = document.getElementById("cartSummaryItems");
+const summaryTotal = document.getElementById("cartSummaryTotal");
+
+if(selectedCart.length > 0) {
+
+    summaryBox.style.display = "block";
+
+    let total = 0;
+
+    selectedCart.forEach(item => {
+
+        const quantity = Number(item.quantity) || 1;
+        const price = Number(item.price) || 0;
+
+        total += price * quantity;
+
+        const productBox = document.createElement("div");
+        productBox.className = "cart-product";
+
+        const picture = document.createElement("img");
+
+        picture.src = item.image || item.img || item.imageUrl || "";
+        picture.alt = item.name || "Selected dress";
+
+        picture.onerror = function() {
+            this.style.display = "none";
+        };
+
+        const details = document.createElement("div");
+        details.className = "cart-product-info";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name || "Selected Dress";
+
+        const priceText = document.createElement("p");
+        priceText.textContent = "Price: Rs. " + price.toLocaleString("en-PK");
+
+        const quantityText = document.createElement("p");
+        quantityText.textContent = "Quantity: " + quantity;
+
+        details.appendChild(name);
+        details.appendChild(priceText);
+        details.appendChild(quantityText);
+
+        productBox.appendChild(picture);
+        productBox.appendChild(details);
+
+        summaryItems.appendChild(productBox);
+
+    });
+
+    summaryTotal.textContent =
+        "Total: Rs. " + total.toLocaleString("en-PK");
+
+}
+
+/* SEND ORDER TO WHATSAPP */
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if(BUSINESS_WHATSAPP_NUMBER.includes("X")) {
+        alert("Please add your business WhatsApp number in contact.html first.");
+        return;
+    }
+
+    const data = new FormData(this);
+
+    let orderDetails = "";
+
+    if(selectedCart.length > 0) {
+
+        orderDetails = selectedCart.map(item => {
+
+            return (
+                item.name +
+                " | Price: Rs. " + item.price +
+                " | Quantity: " + item.quantity
+            );
+
+        }).join("\n");
+
+    } else {
+
+        orderDetails = data.get("product");
+
+    }
+
+    const total = selectedCart.reduce((sum,item) => {
+        return sum + (Number(item.price) || 0) * (Number(item.quantity) || 1);
+    },0);
+
+    const message =
+
+`NEW ORDER - CAPRI COLLECTION
+
+Customer Name: ${data.get("customerName")}
+Phone: ${data.get("phone")}
+Email: ${data.get("email") || "Not provided"}
+
+Selected Dress:
+${orderDetails}
+
+Cart Total: Rs. ${total.toLocaleString("en-PK")}
+
+Size: ${data.get("size")}
+Color: ${data.get("color") || "Not specified"}
+Quantity: ${data.get("quantity")}
+
+Address: ${data.get("address")}
+City: ${data.get("city")}
+Postal Code: ${data.get("postal") || "Not provided"}
+
+Found Us Through: ${data.get("source")}
+
+Instructions: ${data.get("message") || "None"}`;
+
+    const whatsappURL =
+        "https://wa.me/" +
+        BUSINESS_WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL,"_blank");
+
+});
+
+</script>
+
+</body>
+</html>

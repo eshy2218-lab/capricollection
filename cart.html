@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shopping Cart | Capri Collection</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffafd;
+    color: #373449;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #fffafd;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #373449;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+
+/* HERO SECTION */
+
+.hero {
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    color: #373449;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #e85b8b;
+}
+
+.hero p {
+    color: #62596a;
+    line-height: 1.8;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 0 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: #e85b8b;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #e85b8b;
+}
+
+/* CART LAYOUT */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.cart-products,
+.order-summary {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0001;
+}
+
+/* CART ITEM */
+
+.product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f8dce7;
+}
+
+.product img {
+    width: 115px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info h3 {
+    font-family: Georgia, serif;
+    color: #b51e60;
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.product-info p {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #b51e60;
+    font-size: 17px;
+}
+
+/* QUANTITY */
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity button {
+    background: #fff0f4;
+    color: #b51e60;
+    border: 1px solid #f8c9dc;
+    padding: 7px 13px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.quantity button:hover {
+    background: #f8c9dc;
+}
+
+.quantity span {
+    font-weight: bold;
+}
+
+/* REMOVE BUTTON */
+
+.remove {
+    background: none;
+    border: none;
+    color: #e85b8b;
+    cursor: pointer;
+    margin-top: 13px;
+    font-size: 13px;
+}
+
+.remove:hover {
+    color: #b51e60;
+    text-decoration: underline;
+}
+
+/* EMPTY CART */
+
+.empty {
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.empty h2 {
+    font-family: Georgia, serif;
+    color: #b51e60;
+    margin-bottom: 15px;
+}
+
+.empty p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+
+.shop-btn {
+    display: inline-block;
+    background: #e85b8b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.shop-btn:hover {
+    background: #b51e60;
+}
+
+/* ORDER SUMMARY */
+
+.order-summary h2 {
+    font-family: Georgia, serif;
+    color: #b51e60;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+    color: #62596a;
+}
+
+.grand-total {
+    border-top: 1px solid #f8c9dc;
+    padding-top: 22px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #b51e60;
+}
+
+.checkout {
+    width: 100%;
+    padding: 15px;
+    background: #e85b8b;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: .3s;
+}
+
+.checkout:hover {
+    background: #b51e60;
+}
+
+.secure-text {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+/* PROMISE SECTION */
+
+.promise-section {
+    margin: 65px 0;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.promise {
+    background: #fff0f4;
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.promise:hover {
+    transform: translateY(-5px);
+}
+
+.promise h3 {
+    font-family: Georgia, serif;
+    color: #b51e60;
+    margin: 12px 0;
+}
+
+.promise p {
+    font-size: 13px;
+    color: #62596a;
+    line-height: 1.7;
+}
+
+.promise .symbol {
+    font-size: 30px;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+    text-align: center;
+    padding: 55px 20px;
+    margin: 40px 5%;
+    border-radius: 15px;
+}
+
+.newsletter h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.newsletter h2 span {
+    color: #e85b8b;
+}
+
+.newsletter p {
+    color: #62596a;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 35px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .product {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .product img {
+        width: 90px;
+        height: 115px;
+    }
+
+    .product-info h3 {
+        font-size: 16px;
+    }
+
+    .product-price {
+        font-size: 14px;
+    }
+
+    .promise-section {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-products,
+    .order-summary {
+        padding: 17px;
+    }
+
+    .newsletter h2 {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">Trendy Looks . Everyday Comfort</div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="cart.html" class="active">🛒 Cart</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>My <span>Shopping Bag</span> ♡</h1>
+
+    <p>
+        Your Favourite Fashion, All In One Place!
+        <br>
+        Review Your Selected Dresses And Place Your Order.
+    </p>
+
+</section>
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+    <a href="Indexx1.html">Home</a>
+    &nbsp; / &nbsp;
+    Shopping Cart
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <h2 class="section-title">
+        Your <span>Selected Products</span> ♡
+    </h2>
+
+    <div class="cart-layout">
+
+        <!-- PRODUCTS -->
+
+        <div class="cart-products">
+
+            <div id="cartItems"></div>
+
+            <a href="Indexx2.html" class="shop-btn">
+                ← Continue Shopping
+            </a>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-line">
+                <span>Total Items</span>
+                <span id="itemCount">0</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="subtotal">Rs. 0</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Delivery Charges</span>
+                <span id="delivery">Rs. 0</span>
+            </div>
+
+            <div class="summary-line grand-total">
+                <span>Grand Total</span>
+                <span id="grandTotal">Rs. 0</span>
+            </div>
+
+            <button class="checkout" onclick="checkout()">
+                PROCEED TO CHECKOUT →
+            </button>
+
+            <p class="secure-text">
+                ♡ Thank You For Choosing Capri Collection.
+                <br>
+                We Appreciate Your Shopping!
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- PROMISES -->
+
+    <div class="promise-section">
+
+        <div class="promise">
+            <div class="symbol">♡</div>
+            <h3>Quality Fashion</h3>
+            <p>
+                Discover beautiful and stylish
+                dresses for every occasion.
+            </p>
+        </div>
+
+        <div class="promise">
+            <div class="symbol">✧</div>
+            <h3>Easy Shopping</h3>
+            <p>
+                Enjoy a simple and convenient
+                shopping experience.
+            </p>
+        </div>
+
+        <div class="promise">
+            <div class="symbol">♧</div>
+            <h3>Customer Care</h3>
+            <p>
+                Your satisfaction is important
+                to Capri Collection.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- NEWSLETTER STYLE SECTION -->
+
+<section class="newsletter">
+
+    <h2>
+        Love Fashion?
+        <span>Shop With Us!</span>
+    </h2>
+
+    <p>
+        Explore our beautiful collections and find
+        your perfect outfit with Capri Collection.
+    </p>
+
+    <br>
+
+    <a href="Indexx2.html" class="shop-btn">
+        EXPLORE COLLECTION
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Capri Collection ♡</h2>
+
+    <p>Your Style, Your Beauty!</p>
+
+    <p>Trendy Looks . Everyday Comfort</p>
+
+    <p>Thank You For Visiting Us!</p>
+
+    <p>
+        © 2026 Capri Collection.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function showCart() {
+
+    let items = document.getElementById("cartItems");
+
+    let subtotal = 0;
+    let count = 0;
+
+    items.innerHTML = "";
+
+    if(cart.length === 0) {
+
+        items.innerHTML = `
+            <div class="empty">
+                <h2>Your Shopping Bag Is Empty ♡</h2>
+
+                <p>
+                    You haven't added any dresses yet.
+                    Explore our beautiful collection!
+                </p>
+
+                <a href="Indexx2.html" class="shop-btn">
+                    START SHOPPING
+                </a>
+            </div>
+        `;
+
+    }
+
+    cart.forEach((item, index) => {
+
+        let price = Number(item.price) || 0;
+        let quantity = Math.max(1, Number(item.quantity) || 1);
+
+        subtotal += price * quantity;
+        count += quantity;
+
+        let product = document.createElement("div");
+        product.className = "product";
+
+        let img = document.createElement("img");
+        img.src = item.image || "";
+        img.alt = item.name || "Capri Collection Dress";
+
+        img.onerror = function() {
+            this.style.display = "none";
+        };
+
+        let info = document.createElement("div");
+        info.className = "product-info";
+
+        let name = document.createElement("h3");
+        name.textContent = item.name || "Fashion Dress";
+
+        let priceText = document.createElement("p");
+        priceText.textContent = "Price: Rs. " + price;
+
+        let quantityBox = document.createElement("div");
+        quantityBox.className = "quantity";
+
+        let minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.onclick = function() {
+            changeQty(index, -1);
+        };
+
+        let qty = document.createElement("span");
+        qty.textContent = quantity;
+
+        let plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.onclick = function() {
+            changeQty(index, 1);
+        };
+
+        quantityBox.append(minus, qty, plus);
+
+        let remove = document.createElement("button");
+        remove.className = "remove";
+        remove.textContent = "Remove Item";
+        remove.onclick = function() {
+            removeItem(index);
+        };
+
+        info.append(name, priceText, quantityBox, remove);
+
+        let totalPrice = document.createElement("div");
+        totalPrice.className = "product-price";
+        totalPrice.textContent =
+            "Rs. " + (price * quantity);
+
+        product.append(img, info, totalPrice);
+
+        items.appendChild(product);
+
+    });
+
+    let delivery = cart.length > 0 ? 200 : 0;
+
+    document.getElementById("itemCount").textContent = count;
+
+    document.getElementById("subtotal").textContent =
+        "Rs. " + subtotal;
+
+    document.getElementById("delivery").textContent =
+        "Rs. " + delivery;
+
+    document.getElementById("grandTotal").textContent =
+        "Rs. " + (subtotal + delivery);
+
+}
+
+function changeQty(index, amount) {
+
+    cart[index].quantity =
+        Number(cart[index].quantity) + amount;
+
+    if(cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+
+}
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+}
+
+function saveCart() {
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    showCart();
+
+}
+
+function checkout() {
+
+    if(cart.length === 0) {
+
+        alert("Your Shopping Bag Is Empty!");
+
+        return;
+
+    }
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    window.location.href = "contact.html";
+
+}
+
+showCart();
+
+</script>
+
+</body>
+</html>

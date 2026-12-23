@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Capri Collection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #373449;
+    background: #fffafd;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #373449;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+  /* BANNER */
+
+.banner {
+    text-align: center;
+    padding: 65px 15px;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+}
+
+.banner h1 {
+    font-family: Georgia, serif;
+    font-size: 62px;
+    margin-bottom: 15px;
+}
+
+.banner h1 span {
+    color: #e85b8b;
+}
+
+.banner p {
+    font-size: 16px;
+}
+
+
+@media(max-width:550px) {
+
+     .banner h1 {
+        font-size: 32px;
+    }
+}
+
+
+
+/* 2. Image ko box ke andar fit karein */
+        #slideimage {
+            width: 100%;
+            object-fit: cover;   }
+        #main1{
+               height: 500px;
+               width: 100%;
+        }
+
+
+
+.slide-text{
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 7%;
+    transform: translateY(-25%);
+    color: black;
+}
+.slide-text h2{
+                font-size: 28px;
+                margin-bottom: 10px;
+                text-shadow:   #777;
+}
+
+.slide-text p{
+                font-size: 16px;
+                color: #e85b8b;
+}
+
+ 
+.dress-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px 5%;
+}
+
+.dress-gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0002;
+    transition: 0.3s;
+}
+
+.dress-gallery img:hover {
+    transform: scale(1.04);
+}
+
+@media(max-width: 768px) {
+    .dress-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .dress-gallery img {
+        height: 200px;
+    }
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 30px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia,serif;
+    font-size: 30px;
+}
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+</head>
+<body>
+    <!-- HEADER -->
+
+<header>
+
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">
+            Trendy Looks . Everyday Comfort
+        </div>
+    </div>
+
+            <nav>
+            
+        <a href="index.html" class="active">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    </nav>
+
+</header>
+
+ <!-- BANNER -->
+
+<section class="banner">
+
+    <h1>Over <span>Gallery</span> ❤️</h1>
+
+    <p>Discover Our Story, Passion & Love For Fashion</p>
+
+</section>
+
+ <!-- Image Slider -->
+    <div id="main1">
+        <img src="pi7.jfif" id="slideimage" alt="Institute Image" height="500px" width="100%">
+    
+<div class="slide-text">
+
+<h2>Welcome to Capri Collection</h2>
+<p>Beautifull Dresses|Unique Qualiity|<br>Same Drese Same Delivery| Best Staff<br.</p>
+</div></div>
+
+
+
+
+ <center>
+    <h1>All <span>Dresses</span> ❤️</h1>
+</center>
+<br><br>
+
+
+
+
+
+
+
+
+
+  <div class="dress-gallery">
+
+    <img src="dress for boys.jfif" alt="Dress 1">
+    <img src="2pcs Set for Boys - Shop Now.jfif" alt="Dress 2">
+    <img src="Baby festive outfit.jfif" alt="Dress 3">
+    <img src="baby outfit.jfif" alt="Dress 4">
+
+    <img src="cay.jfif" alt="Dress 5">
+    <img src="k (1).jfif" alt="Dress 5">
+    <img src="12.jfif" alt="Dress 6">
+    <img src="6.jfif" alt="Dress 7">
+    <img src="lehnga pink and white.jfif" alt="Dress 8">
+
+    <img src="kids wear.jpg" alt="Dress 9">
+    <img src="blak.jfif" alt="Dress 10">
+    <img src="pi8.jfif" alt="Dress 11">
+    <img src="pi12.jfif" alt="Dress 12">
+    <img src="pi11.jfif" alt="Dress 12">
+    <img src="beautiful dress design 💖.jfif" alt="Dress13">
+    <img src="pi18.jfif" alt="Dress14">
+    <img src="k (9).jfif" alt="Dress15">
+    <img src="pi4.jfif" alt="Dress16">
+    <img src="87.jfif" alt="Dress17">
+    <img src="iou.jfif" alt="Dress18">
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>Capri Collection ❤️</h2>
+
+    <p>Your Style, Your Beauty!</p>
+    <p>Trendy Looks . Everyday Comfort</p>
+    <p>Thank You For Visiting Us!</p>
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        let images = [
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic12.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic13.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic14.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic15.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic16.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic17.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic18.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic19.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic20.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic21.jpg",
+            "C:/Users/VTI/Desktop/New folder/Esha malik/pic22.jpg"
+    ];
+        
+        let i = 1; 
+        
+        setInterval(function(){
+            document.getElementById("slideimage").src = images[i];
+            i = (i + 1) % images.length;
+        }, 2000);
+    </script>
+</body>
+</html>

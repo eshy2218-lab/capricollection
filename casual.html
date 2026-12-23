@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Casual Dresses | Capri Collection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #373449;
+    background: #fffafd;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #373449;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+
+/* BANNER */
+.banner {
+    text-align: center;
+    padding: 65px 15px;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+}
+
+.banner h1 {
+    font-family: Georgia,serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.banner h1 span {
+    color: #e85b8b;
+}
+
+.banner p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* HEADING */
+.shop-heading {
+    text-align: center;
+    margin: 35px 10px 15px;
+    font-family: Georgia,serif;
+    font-size: 32px;
+}
+
+.shop-heading span {
+    color: #e85b8b;
+}
+
+.description {
+    text-align: center;
+    color: #777;
+    padding: 0 15px;
+    line-height: 1.7;
+}
+
+/* SEARCH */
+.controls {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.controls input {
+    width: 280px;
+    padding: 13px 18px;
+    border: 1px solid #e8a0bb;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 25px;
+    padding: 25px 5%;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    padding: 12px;
+    box-shadow: 0 3px 15px #00000012;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    background: #fffafd;
+    border-radius: 12px;
+}
+
+.product h3 {
+    margin: 12px 0 8px;
+    font-family: Georgia,serif;
+}
+
+.product p {
+    color: #b51e60;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button {
+    background: #e85b8b;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product button:hover {
+    background: #b51e60;
+}
+
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 30px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia,serif;
+    font-size: 30px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .products {
+        gap: 12px;
+        padding: 15px 3%;
+    }
+
+    .product {
+        padding: 8px;
+    }
+
+    .product img {
+        height: 180px;
+    }
+
+    .product h3 {
+        font-size: 15px;
+    }
+
+    .product button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .cart-section {
+        margin: 20px 3%;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div>
+        <div class="logo">
+            Capri<span>Collection</span>
+        </div>
+
+        <div class="tagline">
+            Trendy Looks . Everyday Comfort
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+         <a href="cart.html" class="active">🛒 Cart</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+    
+    </nav>
+
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+
+    <h1>
+        Casual <span>Collection</span> ❤️
+    </h1>
+
+    <p>
+        Simple, Stylish & Comfortable Everyday Fashion
+        <br>
+        Look Beautiful Every Day With Capri Collection!
+    </p>
+
+</section>
+
+<!-- HEADING -->
+<h2 class="shop-heading">
+    Our <span>Casual Dresses</span> 👗
+</h2>
+
+<p class="description">
+    Discover your favourite casual outfits.
+    Perfect styles for everyday comfort and beauty!
+</p>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <div class="product" data-name="Casual Dress">
+        <img src="✨💗.jfif" alt="Casual Dress">
+
+        <h3>Casual Dress</h3>
+
+        <p>Rs. 4500</p>
+
+        <button onclick="addToCart('Casual Dress',4500, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+
+
+    <div class="product" data-name="Summer Dress">
+        <img src="923871311080117309.jfif"
+        alt="Summer Dress">
+
+        <h3>Summer Dress</h3>
+
+        <p>Rs. 4000</p>
+
+        <button onclick="addToCart('Summer Dress',4000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+
+
+    <div class="product" data-name="Stylish Casual Dress">
+        <img src="1102819027539230068.jfif" alt="Stylish Casual Dress">
+
+        <h3>Stylish Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Stylish Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+
+
+    <div class="product" data-name="Beautiful Casual Dress">
+        <img src="1106689308469655787.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+
+
+
+
+
+
+<div class="product" data-name="Beautiful Casual Dress">
+        <img src="1110348483167409937.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+
+<div class="product" data-name="Beautiful Casual Dress">
+        <img src="hk.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    <div class="product" data-name="Beautiful Casual Dress">
+        <img src="k.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    <div class="product" data-name="Beautiful Casual Dress">
+        <img src="ko.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    <div class="product" data-name="Beautiful Casual Dress">
+        <img src="lo.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    <div class="product" data-name="Beautiful Casual Dress">
+        <img src="hui.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    
+     <div class="product" data-name="Beautiful Casual Dress">
+        <img src="fd.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    
+ <div class="product" data-name="Beautiful Casual Dress">
+        <img src="ft.jfif"
+        alt="Beautiful Casual Dress">
+
+        <h3>Beautiful Casual Dress</h3>
+
+        <p>Rs. 5000</p>
+
+        <button onclick="addToCart('Beautiful Casual Dress',5000, this.closest('.product').querySelector('img').getAttribute('src'))">
+            Add To Cart
+        </button>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>Capri Collection ❤️</h2>
+
+    <p>Your Style, Your Beauty!</p>
+
+    <p>Thank You For Shopping With Us!</p>
+
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+(function(){
+  const KEY='cart';
+  function readCart(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
+  function updateCount(){const n=readCart().reduce((a,x)=>a+(Number(x.quantity)||0),0);document.querySelectorAll('[data-cart-count]').forEach(e=>e.textContent=n)}
+  window.addToCart=function(name,price,image){
+    const cart=readCart(), p=Number(price)||0, img=image||'';
+    const found=cart.find(x=>x.name===name&&Number(x.price)===p&&x.image===img);
+    if(found)found.quantity=(Number(found.quantity)||0)+1;else cart.push({name:name,price:p,quantity:1,image:img});
+    localStorage.setItem(KEY,JSON.stringify(cart));updateCount();
+    let t=document.getElementById('capriToast');if(!t){t=document.createElement('div');t.id='capriToast';t.setAttribute('role','status');t.style.cssText='position:fixed;right:20px;bottom:20px;background:#373449;color:white;padding:13px 20px;border-radius:25px;z-index:99999;box-shadow:0 5px 20px #0003';document.body.appendChild(t)}
+    t.textContent=name+' added to cart ✓';t.style.display='block';clearTimeout(window.capriToastTimer);window.capriToastTimer=setTimeout(()=>t.style.display='none',2200);
+  };
+  const search=document.getElementById('search');if(search)search.addEventListener('input',function(){const q=this.value.toLowerCase().trim();document.querySelectorAll('.product').forEach(p=>{const n=(p.dataset.name||p.querySelector('h3')?.textContent||'').toLowerCase();p.style.display=n.includes(q)?'':'none'})});
+  updateCount();
+})();
+</script>
+
+</body>
+</html>

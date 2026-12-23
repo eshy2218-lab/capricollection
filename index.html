@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | Capri Collection</title>
+
+<style>
+
+/* Menu Button */
+.menu-container {
+    position: relative;
+    display: inline-block;
+}
+.menu-options.show { display: block; }
+.menu-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 32px;
+    color: black;
+    padding: 5px 10px;
+}
+
+/* Menu Options */
+.menu-options {
+    display: none;
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 160px;
+    background: white;
+    border: 1px solid #ddd;
+    z-index: 9999;
+}
+
+.menu-options a {
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.menu-options a:hover {
+    background: #f2f2f2;
+}
+
+.menu-options.show { display: block; }
+.category-menu { position:relative; display:inline-block; margin-right:12px; }
+.menu-btn { color:#b51e60; font-size:27px; border:1px solid #f0c4d4; border-radius:10px; background:#fff0f4; padding:5px 12px; }
+.menu-options { width:190px; max-height:75vh; overflow:auto; border-radius:12px; box-shadow:0 8px 25px #0002; }
+.menu-options a { border-bottom:1px solid #f7e2ea; }
+.menu-options a:hover { background:#fff0f4; color:#b51e60; }
+/* Women / Kids dropdown menu */
+.category-menu { position:relative; display:inline-block; margin-right:12px; }
+.menu-btn { color:#b51e60; font-size:27px; border:1px solid #f0c4d4; border-radius:10px; background:#fff0f4; padding:5px 12px; cursor:pointer; }
+.menu-options { display:none; position:absolute; top:50px; left:0; width:340px; max-width: min(90vw, 340px); max-height:75vh; overflow:auto; background:#fff; border:1px solid #f0d8e2; border-radius:12px; box-shadow:0 8px 25px #0002; z-index:9999; padding:16px; }
+.menu-options.show { display:block; }
+.menu-tabs { display:flex; border-bottom:1px solid #ead9e0; margin-bottom:12px; }
+.tab-btn { flex:1; background:#fff; border:0; border-bottom:3px solid transparent; padding:12px 8px; color:#373449; font-size:16px; font-weight:bold; cursor:pointer; }
+.tab-btn.active { color:#b51e60; border-bottom-color:#b51e60; }
+.category-list a { display:block; padding:11px 8px; color:#373449; text-decoration:none; font-size:15px; border-bottom:1px solid #f7e2ea; }
+.category-list a:hover { background:#fff0f4; color:#b51e60; }
+@media(max-width:550px) { .menu-options { left:50%; transform:translateX(-50%); } }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #373449;
+    background: #fffafd;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #373449;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+
+/* HERO BANNER */
+.hero {
+    min-height: 480px;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 50px 8%;
+    gap: 30px;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-family: Georgia,serif;
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: #e85b8b;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #62596a;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #e85b8b;
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.shop-btn:hover {
+    background: #b51e60;
+}
+
+.hero img {
+    width: 340px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 180px 180px 20px 20px;
+    box-shadow: 0 5px 20px #0002;
+}
+
+/* SECTION HEADING */
+.section-title {
+    text-align: center;
+    font-family: Georgia,serif;
+    font-size: 32px;
+    margin: 45px 10px 25px;
+}
+
+.section-title span {
+    color: #e85b8b;
+}
+
+/* CATEGORIES */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    padding: 20px 5%;
+}
+
+.category {
+    text-align: center;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0001;
+}
+
+.category img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.category h3 {
+    font-family: Georgia,serif;
+    margin: 15px 0;
+    color: #b51e60;
+}
+
+/* FEATURED PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+    padding: 20px 5%;
+}
+
+.product {
+    text-align: center;
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #0001;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+.product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product h3 {
+    font-family: Georgia,serif;
+    margin: 12px 0;
+}
+
+.price {
+    color: #b51e60;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product a {
+    display: inline-block;
+    background: #e85b8b;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+}
+
+/* ABOUT SECTION */
+.about {
+    text-align: center;
+    padding: 55px 20px;
+    margin: 40px 5%;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+    border-radius: 15px;
+}
+
+.about h2 {
+    font-family: Georgia,serif;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about h2 span {
+    color: #e85b8b;
+}
+
+.about p {
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 30px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia,serif;
+    font-size: 30px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    .products {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero img {
+        width: 85%;
+        height: 300px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+        padding: 15px 3%;
+    }
+
+    .product img {
+        height: 180px;
+    }
+
+    .product h3 {
+        font-size: 15px;
+    }
+}
+
+
+.cart-nav{display:inline-flex;align-items:center;gap:6px;background:#fff0f4;color:#b51e60!important;padding:9px 14px;border-radius:22px}
+.cart-nav b{background:#b51e60;color:#fff;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.product button,.add-cart-btn{display:inline-block;background:#e85b8b;color:#fff;border:0;padding:11px 20px;border-radius:25px;font-weight:bold;cursor:pointer;text-decoration:none;transition:.2s}
+.product button:hover,.add-cart-btn:hover{background:#b51e60;transform:translateY(-1px)}
+#cartNotice{min-height:20px;text-align:center;color:#b51e60;font-weight:bold;padding:8px}
+
+<style>
+    .collection {
+    padding: 45px 40px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h1 {
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* SLIDER */
+.slider-container {
+    position: relative;
+    width: 100%;
+}
+
+.product-slider {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: #222 #ddd;
+}
+
+.product-slider::-webkit-scrollbar {
+    height: 5px;
+}
+
+.product-slider::-webkit-scrollbar-thumb {
+    background: #222;
+}
+
+.product-card {
+    min-width: 285px;
+    width: 285px;
+    flex-shrink: 0;
+}
+
+.product-card img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: 0.4s;
+}
+
+.product-card img:hover {
+    transform: scale(1.02);
+}
+
+.product-card h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.product-card p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #111;
+}
+
+/* ARROW BUTTONS */
+.arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: black;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 10px #999;
+}
+
+.left-arrow {
+    left: -18px;
+}
+
+.right-arrow {
+    right: -18px;
+}
+
+.arrow:hover {
+    background: #29202a;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
+    
+
+    .collection {
+        padding: 30px 15px;
+    }
+
+    .product-card {
+        min-width: 230px;
+        width: 230px;
+    }
+
+    .product-card img {
+        height: 340px;
+    }
+
+    .section-heading h1 {
+        font-size: 24px;
+    }
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+
+<style>
+/* FIX: keep the category (three-line) menu in a stable header position */
+header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px 20px;
+}
+header > div:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+header .category-menu {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    margin: 0;
+    order: 2;
+}
+header .category-menu .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: middle;
+}
+header nav {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    order: 3;
+}
+@media (max-width: 900px) {
+    header {
+        padding: 16px 4%;
+    }
+    header nav {
+        flex-basis: 100%;
+        justify-content: center;
+        margin-left: 0;
+    }
+}
+@media (max-width: 550px) {
+    header {
+        flex-direction: row;
+        text-align: left;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header > div:first-child {
+        text-align: left;
+    }
+    header .category-menu {
+        margin-left: auto;
+    }
+    header nav {
+        width: 100%;
+        flex-basis: 100%;
+        justify-content: center;
+        gap: 12px 15px;
+    }
+    header .menu-options {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">Trendy Looks . Everyday Comfort</div>
+    </div>
+
+ <div class="category-menu">
+        <button class="menu-btn" type="button" aria-label="Open dress categories" aria-expanded="false" onclick="toggleCategoryMenu()">☰</button>
+        <div class="menu-options" id="categoryMenu">
+            <div class="menu-tabs">
+                <button class="tab-btn active" type="button" onclick="showCategories('women', this)">WOMEN</button>
+                <button class="tab-btn" type="button" onclick="showCategories('kids', this)">KIDS</button>
+            </div>
+
+            <div class="category-list" id="women">
+                <a href="shop.html">All Dresses</a>
+                <a href="Newarrival.html">New Arrival</a>
+                <a href="casual.html">Casual</a>
+                <a href="Formal.html">Formal</a>
+                <a href="laawn.html">Lawn</a>
+                <a href="Party wear (1).html">Party Wear</a>
+                <a href="fancydre.html">Fancy</a>
+                <a href="winter.html">Winter</a>
+                <a href="top jeans.html">Tops</a>
+            </div>
+
+            <div class="category-list" id="kids" style="display:none;">
+                <a href="boys.html">Boys</a>
+                <a href="girls.html">Girls</a>
+                <a href="kidswinter.html">Kids Winter</a>
+                <a href="kidscasual.html">Kids Casual</a>
+                <a href="kidsparty.html">Kids Party Wear</a>
+                <a href="viewallkids_cards.html">View All Kids</a>
+            </div>
+        </div>
+    </div>
+
+<script>
+function toggleCategoryMenu() {
+    const menu = document.getElementById("categoryMenu");
+    const button = document.querySelector(".category-menu .menu-btn");
+    menu.classList.toggle("show");
+    button.setAttribute("aria-expanded", menu.classList.contains("show"));
+}
+
+function showCategories(category, button) {
+    document.querySelectorAll(".category-list").forEach(function(list) {
+        list.style.display = "none";
+    });
+    document.getElementById(category).style.display = "block";
+    document.querySelectorAll(".tab-btn").forEach(function(tab) {
+        tab.classList.remove("active");
+    });
+    button.classList.add("active");
+}
+
+document.addEventListener("click", function(event) {
+    const container = document.querySelector(".category-menu");
+    if (!container.contains(event.target)) {
+        document.getElementById("categoryMenu").classList.remove("show");
+        document.querySelector(".category-menu .menu-btn").setAttribute("aria-expanded", "false");
+    }
+});
+</script>
+
+
+
+
+
+
+    <nav>
+        <a href="index.html" class="active">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a class="cart-nav" href="cart.html">Cart 🛍️ <b data-cart-count>0</b></a></nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>
+            Welcome To
+            <span>Capri Collection</span> ❤️
+        </h1>
+
+        <p>
+            Discover the beauty of fashion with our
+            latest collections. Explore stylish dresses,
+            elegant party wear and trendy casual outfits.
+            Make every moment beautiful with Capri Collection!
+        </p>
+
+        <a href="shop.html" class="shop-btn">
+            SHOP NOW →
+        </a>
+    </div>
+
+    <img src="pi2.jfif"
+         alt="Capri Fashion Collection">
+
+</section>
+
+<!-- CATEGORIES -->
+<h2 class="section-title">
+    Shop By <span>Category</span> 👗
+</h2>
+
+<section class="collection">
+
+    <div class="section-heading">
+        <h1>NEW ARRIVALS</h1>
+        <p>Discover Our Latest Fashion Collection</p>
+    </div>
+
+    <div class="slider-container">
+
+        <button class="arrow left-arrow"
+        onclick="moveLeft()">&#10094;</button>
+
+        <div class="product-slider" id="productSlider">
+
+            <!-- DRESS 1 -->
+            <div class="product-card">
+                <img src="pi3.jfif" alt="Embroidered Khaddar Suit">
+                <h3>3 Piece Embroidered Khaddar Suit</h3>
+                <p>Rs. 23,990</p>
+            </div>
+
+            <!-- DRESS 2 -->
+            <div class="product-card">
+                <img src="pi4.jfif" alt="Embroidered Organza Suit">
+                <h3>3 Piece Embroidered Organza Suit</h3>
+                <p>Rs. 75,990</p>
+            </div>
+
+            <!-- DRESS 3 -->
+            <div class="product-card">
+                <img src="pi5.jfif" alt="Embroidered Tissue Suit">
+                <h3>3 Piece Embroidered Tissue Suit</h3>
+                <p>Rs. 48,990</p>
+            </div>
+
+            <!-- DRESS 4 -->
+            <div class="product-card">
+                <img src="pi6.jfif" alt="Embroidered Raw Silk Suit">
+                <h3>3 Piece Embroidered Raw Silk Suit</h3>
+                <p>Rs. 69,990</p>
+            </div>
+
+            <!-- DRESS 5 -->
+            <div class="product-card">
+                <img src="pi8.jfif" alt="Embellished Velvet Suit">
+                <h3>3 Piece Embellished Velvet Suit</h3>
+                <p>Rs. 48,990</p>
+            </div>
+
+            <!-- DRESS 6 -->
+            <div class="product-card">
+                <img src="pi7.jfif" alt="Fancy Embroidered Suit">
+                <h3>Fancy Embroidered Suit</h3>
+                <p>Rs. 35,990</p>
+            </div>
+            
+           <!-- DRESS 7 -->
+            <div class="product-card">
+                <img src="pi9.jfif" alt="Fancy Embroidered Suit">
+                <h3>Fancy Dress</h3>
+                <p>Rs. 30,990</p>
+            </div>
+            
+             <!-- DRESS 8 -->
+            <div class="product-card">
+                <img src="pi10.jfif" alt="Fancy Embroidered Suit">
+                <h3>Fancy Dress</h3>
+                <p>Rs. 25,990</p>
+            </div>
+            
+             <!-- DRESS 9 -->
+            <div class="product-card">
+                <img src="pi12.jfif" alt="Fancy Embroidered Suit">
+                <h3>Fancy Dress</h3>
+                <p>Rs. 20,990</p>
+            </div>
+            
+               <!-- DRESS 10 -->
+            <div class="product-card">
+                <img src="pi13.jfif" alt="Fancy Embroidered Suit">
+                <h3>Fancy Dress</h3>
+                <p>Rs. 45,990</p>
+            </div>
+    
+        </div>
+
+        <button class="arrow right-arrow"
+        onclick="moveRight()">&#10095;</button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+const slider = document.getElementById("productSlider");
+
+function moveLeft() {
+    slider.scrollBy({
+        left: -310,
+        behavior: "smooth"
+    });
+}
+
+function moveRight() {
+    slider.scrollBy({
+        left: 310,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+
+
+
+<!-- FEATURED PRODUCTS -->
+<h2 class="section-title">
+    Our <span>Featured Products</span> ❤️
+</h2>
+
+<section class="products">
+
+    <div class="product">
+        <img src="pi11.jfif" alt="Stylish Dress">
+        <h3>Stylish Dress</h3>
+        <p class="price">Rs. 5000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Stylish Dress', 5000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="pi14.jfif" alt="Casual Dress">
+        <h3>Casual Dress</h3>
+        <p class="price">Rs. 4500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Casual Dress', 4500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="pi13.jfif" alt="Fancy Dress">
+        <h3>Fancy Dress</h3>
+        <p class="price">Rs. 6000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Fancy Dress', 6000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="blak.jfif" alt="Black Dress">
+        <h3>Black Dress</h3>
+        <p class="price">Rs. 5500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Black Dress', 5500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+      <div class="product">
+        <img src="beautiful dress design 💖.jfif" alt="Stylish Dress">
+        <h3>Stylish Dress</h3>
+        <p class="price">Rs. 5000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Stylish Dress', 5000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="Beautiful picture AI from _ អាណាចក្រសម្រស់ [[….jfif" alt="Casual Dress">
+        <h3>Casual Dress</h3>
+        <p class="price">Rs. 4500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Casual Dress', 4500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="f8.jfif" alt="Fancy Dress">
+        <h3>Fancy Dress</h3>
+        <p class="price">Rs. 6000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Fancy Dress', 6000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="pi14.jfif" alt="Black Dress">
+        <h3>Handmade</h3>
+        <p class="price">Rs. 5500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Black Dress', 5500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+      <div class="product">
+        <img src="dress.jfif" alt="Stylish Dress">
+        <h3>Stylish Dress</h3>
+        <p class="price">Rs. 5000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Stylish Dress', 5000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="w7.jfif" alt="Casual Dress">
+        <h3>Casual Red Dress</h3>
+        <p class="price">Rs. 4500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Casual Dress', 4500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="Elegant Pink Ball Gown with Full Sleeves (1).jfif" alt="Fancy Dress">
+        <h3>Fancy Long Dress</h3>
+        <p class="price">Rs. 6000</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Fancy Dress', 6000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="w4.jfif" alt="Black Dress">
+        <h3>Cacual</h3>
+        <p class="price">Rs. 5500</p>
+        <button type="button" class="shop-btn" onclick="addCapriItem('Black Dress', 5500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+
+    <h2>
+        About <span>Capri Collection</span> ❤️
+    </h2>
+
+    <p>
+        We believe every woman deserves to feel beautiful
+        and confident. Capri Collection brings you stylish,
+        comfortable and trendy fashion at affordable prices.
+        Your Style, Your Beauty!
+    </p>
+
+    <br>
+
+    <a href="Inadaxx3.html" class="shop-btn">
+        LEARN MORE
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>Capri Collection ❤️</h2>
+
+    <p>Your Style, Your Beauty!</p>
+    <p>Trendy Looks . Everyday Comfort</p>
+    <p>Thank You For Visiting Us!</p>
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+
+</footer>
+
+
+
+<script>
+(function () {
+  "use strict";
+  const CART_KEY = "cart";
+  function readCart() {
+    try {
+      const value = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (e) { return []; }
+  }
+  function updateCartCount() {
+    const count = readCart().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+    document.querySelectorAll("[data-cart-count]").forEach(el => el.textContent = count);
+  }
+  window.addCapriItem = function (name, price, image) {
+    const cart = readCart();
+    const numericPrice = Number(price);
+    const found = cart.find(item => item.name === name && Number(item.price) === numericPrice && item.image === image);
+    if (found) found.quantity = (Number(found.quantity) || 0) + 1;
+    else cart.push({ name, price: numericPrice, quantity: 1, image: image || "" });
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    let toast = document.getElementById("capriToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "capriToast";
+      toast.setAttribute("role", "status");
+      toast.style.cssText = "position:fixed;right:20px;bottom:20px;background:#373449;color:#fff;padding:13px 20px;border-radius:30px;z-index:99999;box-shadow:0 5px 20px #0003";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = name + " added to cart ✓";
+    toast.style.display = "block";
+    clearTimeout(window.capriToastTimer);
+    window.capriToastTimer = setTimeout(() => toast.style.display = "none", 2200);
+  };
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+  updateCartCount();
+})();
+</script>
+
+
+</body>
+</html>

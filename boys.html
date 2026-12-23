@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boys Collection | Capri Collection</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#373449;background:#fffafd}
+header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:15px 20px;padding:20px 5%;box-shadow:0 2px 10px #0001}
+header>div:first-child{flex:0 1 auto;min-width:0}
+.logo{font-family:Georgia,serif;font-size:32px;font-style:italic;font-weight:bold;color:#e85b8b}
+.logo span{color:#373449}
+.tagline{font-size:12px;color:#777;margin-top:5px}
+.category-menu{position:relative;display:inline-block;flex:0 0 auto;margin:0;order:2}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle;color:#b51e60;font-size:27px;border:1px solid #f0c4d4;border-radius:10px;background:#fff0f4;padding:5px 12px;cursor:pointer}
+.menu-options{display:none;position:absolute;top:50px;left:0;width:340px;max-width:min(90vw,340px);max-height:75vh;overflow:auto;background:#fff;border:1px solid #f0d8e2;border-radius:12px;box-shadow:0 8px 25px #0002;z-index:9999;padding:16px}
+.menu-options.show{display:block}
+.menu-tabs{display:flex;border-bottom:1px solid #ead9e0;margin-bottom:12px}
+.tab-btn{flex:1;background:#fff;border:0;border-bottom:3px solid transparent;padding:12px 8px;color:#373449;font-size:16px;font-weight:bold;cursor:pointer}
+.tab-btn.active{color:#b51e60;border-bottom-color:#b51e60}
+.category-list a{display:block;padding:11px 8px;color:#373449;text-decoration:none;font-size:15px;border-bottom:1px solid #f7e2ea}
+.category-list a:hover{background:#fff0f4;color:#b51e60}
+nav{display:flex;flex:1 1 auto;min-width:0;margin-left:auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;order:3}
+nav a{text-decoration:none;color:#373449;font-weight:bold}
+nav a:hover,nav a.active{color:#e85b8b}
+.cart-nav{display:inline-flex;align-items:center;gap:6px;background:#fff0f4;color:#b51e60!important;padding:9px 14px;border-radius:22px}
+.cart-nav b{background:#b51e60;color:#fff;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+@media(max-width:900px){header{padding:16px 4%}header nav{flex-basis:100%;justify-content:center;margin-left:0}}
+@media(max-width:550px){header{flex-direction:row;text-align:left;justify-content:space-between;align-items:center}header>div:first-child{text-align:left}header .category-menu{margin-left:auto}header nav{width:100%;flex-basis:100%;justify-content:center;gap:12px 15px}header .menu-options{left:auto;right:0}}
+@media(max-width:550px){.menu-options{left:auto;right:0;transform:none}}
+.page-banner{background:linear-gradient(120deg,#fff0f4,#f8c9dc);text-align:center;padding:55px 20px}
+.page-banner h1{font-family:Georgia,serif;font-size:42px;color:#373449;margin-bottom:12px}
+.page-banner h1 span{color:#b51e60}
+.page-banner p{color:#62596a;line-height:1.7}
+.collection{padding:42px 5%}
+.section-title{text-align:center;font-family:Georgia,serif;font-size:30px;margin-bottom:10px}
+.section-title span{color:#e85b8b}
+.section-subtitle{text-align:center;color:#777;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:#fff;padding:12px;border-radius:15px;box-shadow:0 3px 15px #0001;text-align:center;transition:.3s}
+.product:hover{transform:translateY(-5px)}
+.product img{width:100%;height:285px;object-fit:cover;border-radius:12px;background:#fff0f4}
+.product h3{font-family:Georgia,serif;margin:13px 0 8px;font-size:18px}
+.price{color:#b51e60;font-weight:bold;margin-bottom:12px}
+.add-cart-btn{display:inline-block;background:#e85b8b;color:#fff;border:0;padding:11px 20px;border-radius:25px;font-weight:bold;cursor:pointer;transition:.2s}
+.add-cart-btn:hover{background:#b51e60;transform:translateY(-1px)}
+#cartNotice{min-height:20px;text-align:center;color:#b51e60;font-weight:bold;padding:8px}
+footer{text-align:center;background:linear-gradient(120deg,#fce4ef,#f4b5d0);padding:30px 15px;color:#b51e60;line-height:2;margin-top:35px}
+footer h2{font-family:Georgia,serif;font-size:30px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.page-banner h1{font-size:32px}.collection{padding:30px 3%}.products{gap:12px}.product{padding:8px}.product img{height:190px}.product h3{font-size:15px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Capri<span>Collection</span></div>
+    <div class="tagline">Trendy Looks . Everyday Comfort</div>
+  </div>
+
+  <div class="category-menu">
+    <button class="menu-btn" type="button" aria-label="Open dress categories" aria-expanded="false" onclick="toggleCategoryMenu()">☰</button>
+    <div class="menu-options" id="categoryMenu">
+      <div class="menu-tabs">
+        <button class="tab-btn" type="button" onclick="showCategories('women', this)">WOMEN</button>
+        <button class="tab-btn active" type="button" onclick="showCategories('kids', this)">KIDS</button>
+      </div>
+      <div class="category-list" id="women" style="display:none;">
+        <a href="shop.html">All Dresses</a>
+        <a href="Newarrival.html">New Arrival</a>
+        <a href="casual.html">Casual</a>
+        <a href="Formal.html">Formal</a>
+        <a href="laawn.html">Lawn</a>
+        <a href="Party wear (1).html">Party Wear</a>
+        <a href="fancydre.html">Fancy</a>
+        <a href="winter.html">Winter</a>
+        <a href="top jeans.html">Tops</a>
+      </div>
+      <div class="category-list" id="kids">
+        <a href="boys.html">Boys</a>
+        <a href="girls.html">Girls</a>
+        <a href="kidswinter.html">Kids Winter</a>
+        <a href="kidscasual.html">Kids Casual</a>
+        <a href="kidsparty.html">Kids Party Wear</a>
+        <a href="viewallkids_cards.html">View All Kids</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a class="cart-nav" href="cart.html">Cart 🛍️ <b data-cart-count>0</b></a>
+  </nav>
+</header>
+
+<section class="page-banner">
+  <h1>Little Gentlemen <span>Collection</span> 💙</h1>
+  <p>Smart, comfy and adorable outfits for your little boys.<br>Make every little moment stylish with Capri Collection!</p>
+</section>
+
+<main class="collection">
+  <h2 class="section-title">Boys <span>Fashion</span> 💙</h2>
+  <p class="section-subtitle">Cute everyday styles, festive looks and little gentleman outfits</p>
+  <div id="cartNotice" aria-live="polite"></div>
+
+  <section class="products">
+    <article class="product">
+      <img src="2pcs Set for Boys - Shop Now.jfif" alt="Boys casual shirt and trouser">
+      <h3>Casual Shirt & Trouser</h3><p class="price">Rs. 2,500</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Casual Shirt & Trouser',2500,'boy1.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="k (27).jfif" alt="Boys traditional kurta shalwar">
+      <h3>Traditional Kurta Shalwar</h3><p class="price">Rs. 3,200</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Traditional Kurta Shalwar',3200,'boy2.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="child dress.jfif" alt="Boys party wear suit">
+      <h3>Little Prince Party Suit</h3><p class="price">Rs. 4,500</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Little Prince Party Suit',4500,'boy3.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="775252523399194430.jfif" alt="Boys summer outfit">
+      <h3>Summer Cool Outfit</h3><p class="price">Rs. 2,800</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Summer Cool Outfit',2800,'boy4.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="child dress.jfif" alt="Boys waistcoat traditional outfit">
+      <h3>Kurta With Waistcoat</h3><p class="price">Rs. 3,900</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Kurta With Waistcoat',3900,'boy5.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="k (7).jfif" alt="Boys denim casual outfit">
+      <h3>Denim Casual Look</h3><p class="price">Rs. 3,000</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Denim Casual Look',3000,'boy6.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="k (10).jfif" alt="Boys winter outfit">
+      <h3>Winter Warm Outfit</h3><p class="price">Rs. 3,500</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Winter Warm Outfit',3500,'boy7.jfif')">Add To Cart</button>
+    </article>
+    <article class="product">
+      <img src="k (16).jfif" alt="Boys festive outfit">
+      <h3>Festive Special Dress</h3><p class="price">Rs. 4,200</p>
+      <button class="add-cart-btn" onclick="addCapriItem('Festive Special Dress',4200,'boy8.jfif')">Add To Cart</button>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <h2>Capri Collection ❤️</h2>
+  <p>Your Style, Your Beauty!</p>
+  <p>Trendy Looks . Everyday Comfort</p>
+  <p>Thank You For Visiting Us!</p>
+  <p>© 2026 Capri Collection. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleCategoryMenu(){
+  const menu=document.getElementById("categoryMenu");
+  const button=document.querySelector(".category-menu .menu-btn");
+  menu.classList.toggle("show");
+  button.setAttribute("aria-expanded",menu.classList.contains("show"));
+}
+function showCategories(category,button){
+  document.querySelectorAll(".category-list").forEach(list=>list.style.display="none");
+  document.getElementById(category).style.display="block";
+  document.querySelectorAll(".tab-btn").forEach(tab=>tab.classList.remove("active"));
+  button.classList.add("active");
+}
+document.addEventListener("click",function(event){
+  const container=document.querySelector(".category-menu");
+  if(!container.contains(event.target)){
+    document.getElementById("categoryMenu").classList.remove("show");
+    document.querySelector(".category-menu .menu-btn").setAttribute("aria-expanded","false");
+  }
+});
+(function(){
+  const CART_KEY="cart";
+  function readCart(){
+    try{const value=JSON.parse(localStorage.getItem(CART_KEY)||"[]");return Array.isArray(value)?value:[]}
+    catch(e){return []}
+  }
+  function updateCartCount(){
+    const count=readCart().reduce((sum,item)=>sum+(Number(item.quantity)||0),0);
+    document.querySelectorAll("[data-cart-count]").forEach(el=>el.textContent=count);
+  }
+  window.addCapriItem=function(name,price,image){
+    const cart=readCart();
+    const found=cart.find(item=>item.name===name&&Number(item.price)===Number(price)&&item.image===image);
+    if(found)found.quantity=(Number(found.quantity)||0)+1;
+    else cart.push({name:name,price:Number(price),quantity:1,image:image});
+    localStorage.setItem(CART_KEY,JSON.stringify(cart));
+    updateCartCount();
+    const notice=document.getElementById("cartNotice");
+    notice.textContent=name+" added to cart ✓";
+  };
+  updateCartCount();
+})();
+</script>
+</body>
+</html>
