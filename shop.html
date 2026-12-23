@@ -1,0 +1,669 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Capri Collection</title>
+<style>
+
+/* Menu Button */
+.menu-container {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 32px;
+    color: black;
+    padding: 5px 10px;
+}
+
+/* Menu Options */
+.menu-options {
+    display: none;
+    position: absolute;
+    top: 45px;
+    left: 0;
+    width: 160px;
+    background: white;
+    border: 1px solid #ddd;
+    z-index: 9999;
+}
+
+.menu-options a {
+    display: block;
+    padding: 12px;
+    color: black;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.menu-options a:hover {
+    background: #f2f2f2;
+}
+
+.menu-options.show { display: block; }
+.category-menu { position:relative; display:inline-block; margin-right:12px; }
+.menu-btn { color:#b51e60; font-size:27px; border:1px solid #f0c4d4; border-radius:10px; background:#fff0f4; padding:5px 12px; }
+.menu-options { width:190px; max-height:75vh; overflow:auto; border-radius:12px; box-shadow:0 8px 25px #0002; }
+.menu-options a { border-bottom:1px solid #f7e2ea; }
+.menu-options a:hover { background:#fff0f4; color:#b51e60; }
+.category-empty { grid-column:1/-1; text-align:center; padding:28px; color:#8a6072; background:#fff0f4; border-radius:14px; display:none; }
+ 
+/* WOMEN / KIDS MENU TABS */
+.menu-options { width:220px; padding:8px; background:#fff; }
+.menu-tabs { display:flex; border-bottom:1px solid #ead9e0; margin-bottom:12px; }
+.tab-btn { flex:1; background:#fff; border:0; border-bottom:3px solid transparent; padding:12px 8px; color:#373449; font-size:16px; font-weight:bold; cursor:pointer; }
+.tab-btn.active { color:#b51e60; border-bottom-color:#b51e60; }
+.category-list a { display:block; padding:11px 8px; color:#373449; text-decoration:none; font-size:15px; border-bottom:1px solid #f7e2ea; }
+.category-list a:hover { background:#fff0f4; color:#b51e60; }
+@media(max-width:550px) { .menu-options { left:50%; transform:translateX(-50%); } }
+</style>
+<style>
+
+
+
+
+
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #373449;
+    background: #fffafd;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    box-shadow: 0 2px 10px #0001;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: bold;
+    color: #e85b8b;
+}
+
+.logo span {
+    color: #373449;
+}
+
+.tagline {
+    font-size: 12px;
+    color: #777;
+    margin-top: 5px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: #373449;
+    font-weight: bold;
+}
+
+nav a:hover,
+nav a.active {
+    color: #e85b8b;
+}
+
+/* BANNER */
+.banner {
+    text-align: center;
+    padding: 55px 15px;
+    background: linear-gradient(120deg,#fff0f4,#f8c9dc);
+}
+
+.banner h1 {
+    font-family: Georgia,serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.banner h1 span {
+    color: #e85b8b;
+}
+
+.banner p {
+    font-size: 15px;
+}
+
+/* SHOP HEADING */
+.shop-heading {
+    text-align: center;
+    margin: 35px 10px 20px;
+    font-family: Georgia,serif;
+    font-size: 30px;
+}
+
+.shop-heading span {
+    color: #e85b8b;
+}
+
+/* SEARCH AND FILTER */
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+.controls input,
+.controls select {
+    padding: 12px 16px;
+    border: 1px solid #e8a0bb;
+    border-radius: 25px;
+    outline: none;
+    font-size: 14px;
+}
+
+.controls input {
+    width: 250px;
+}
+
+/* PRODUCTS GRID */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px 5%;
+    align-items: stretch;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    padding: 12px;
+    box-shadow: 0 3px 15px #00000012;
+    transition: .3s;
+    min-width: 0;
+}
+
+.product:hover {
+    transform: translateY(-6px);
+}
+
+/* ALL PICTURES SAME SIZE */
+.product img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #fffafd;
+    border-radius: 12px;
+}
+
+.product h3 {
+    margin: 12px 0 8px;
+    font-family: Georgia,serif;
+}
+
+.product p {
+    color: #b51e60;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button {
+    background: #e85b8b;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.product button:hover {
+    background: #b51e60;
+}
+
+/* CART */
+.cart-section {
+    background: #fff0f4;
+    margin: 35px 5%;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.cart-section h2 {
+    text-align: center;
+    font-family: Georgia,serif;
+    margin-bottom: 20px;
+    color: #b51e60;
+}
+
+#cart-items {
+    list-style: none;
+}
+
+#cart-items li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 5px;
+    border-bottom: 1px solid #e8a0bb;
+}
+
+.remove-btn {
+    background: #b51e60;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.clear-btn {
+    background: #373449;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: linear-gradient(120deg,#fce4ef,#f4b5d0);
+    padding: 30px 15px;
+    color: #b51e60;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: Georgia,serif;
+    font-size: 30px;
+}
+
+/* TABLET */
+@media(max-width:900px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media(max-width:550px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .banner h1 {
+        font-size: 32px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 15px 3%;
+    }
+
+    .product {
+        padding: 8px;
+    }
+
+    .product img {
+        width: 100%;
+        height: 180px;
+        object-fit: contain;
+    }
+
+    .product h3 {
+        font-size: 15px;
+    }
+
+    .product button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .cart-section {
+        margin: 20px 3%;
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+<header>
+    <div>
+        <div class="logo">Capri<span>Collection</span></div>
+        <div class="tagline">Trendy Looks . Everyday Comfort</div>
+    </div>
+
+    <div class="category-menu">
+        <button class="menu-btn" type="button" aria-label="Open dress categories" aria-expanded="false" onclick="toggleCategoryMenu()">☰</button>
+        <div class="menu-options" id="categoryMenu">
+            <div class="menu-tabs">
+                <button class="tab-btn active" type="button" onclick="showCategories('women', this)">WOMEN</button>
+                <button class="tab-btn" type="button" onclick="showCategories('kids', this)">KIDS</button>
+            </div>
+
+            <div class="category-list" id="women">
+                <a href="shop.html">All Dresses</a>
+                <a href="Newarrival.html">New Arrival</a>
+                <a href="casual.html">Casual</a>
+                <a href="Formal.html">Formal</a>
+                <a href="laawn.html">Lawn</a>
+                <a href="Party wear.html">Party Wear</a>
+                <a href="fancydre.html">Fancy</a>
+                <a href="winter.html">Winter</a>
+                <a href="top jeans.html">Tops</a>
+            </div>
+
+            <div class="category-list" id="kids" style="display:none;">
+                <a href="boys.html">Boys</a>
+                <a href="girls.html">Girls</a>
+                <a href="kidswinter.html">Kids Winter</a>
+                <a href="kidscasual.html">Kids Casual</a>
+                <a href="kidsparty.html">Kids Party Wear</a>
+                
+                <a href="viewallkids_cards.html">View All Kids</a>
+            </div>
+        </div>
+    </div>
+    <nav>
+            
+        <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="shop.html" class="active">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    
+        <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a class="cart-nav" href="cart.html">Cart 🛍️ <b data-cart-count>0</b></a></nav>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <h1>Welcome To <span>Our Shop</span> ❤️</h1>
+    <p>Discover Beautiful Fashion & Latest Collections</p>
+</section>
+
+<h2 class="shop-heading">
+    Our <span>Products</span> 👗
+</h2>
+
+
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+
+    <div class="product" data-category="formal" data-name="Stylish Dress">
+        <img src="💗.jfif" alt="Stylish Dress">
+        <h3>Stylish Dress</h3>
+        <p>Rs. 5000</p>
+        <button onclick="addToCart('Stylish Dress', 5000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="casual" data-name="Casual Dress">
+        <img src="beautiful dress for women.jfif" alt="Casual Dress">
+        <h3>Casual Dress</h3>
+        <p>Rs. 4500</p>
+        <button onclick="addToCart('Casual Dress', 4500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Fancy Dress">
+        <img src="pis1.jfif" alt="Fancy Dress">
+        <h3>Fancy Dress</h3>
+        <p>Rs. 6000</p>
+        <button onclick="addToCart('Fancy Dress', 6000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="party" data-name="Black Dress">
+        <img src="pics2.jfif" alt="Black Dress">
+        <h3>Black Dress</h3>
+        <p>Rs. 5500</p>
+        <button onclick="addToCart('Black Dress', 5500, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="casual" data-name="Summer Dress">
+        <img src="923871311080117309.jfif" alt="Summer Dress">
+        <h3>Summer Dress</h3>
+        <p>Rs. 4000</p>
+        <button onclick="addToCart('Summer Dress', 4000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="formal" data-name="Beautiful Dress">
+        <img src="pics3.jfif" alt="Beautiful Dress">
+        <h3>Beautiful Dress</h3>
+        <p>Rs. 5000</p>
+        <button onclick="addToCart('Beautiful Dress', 5000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="party" data-name="Golden Dress">
+        <img src="pics4.jfif" alt="Golden Dress">
+        <h3>Golden Dress</h3>
+        <p>Rs. 7000</p>
+        <button onclick="addToCart('Golden Dress', 7000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Latest Dress">
+        <img src="w (3).jfif" alt="Latest Dress">
+        <h3>Latest Dress</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Latest Dress', 4800, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+
+ <div class="product" data-category="party" data-name="Golden Dress">
+        <img src="pics5.jfif" alt="Golden Dress">
+        <h3>Frock </h3>
+        <p>Rs. 7000</p>
+        <button onclick="addToCart('Golden Dress', 7000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Latest Dress">
+        <img src="pics6.jfif" alt="Latest Dress">
+        <h3>Latest Dress</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Latest Dress', 4800, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+ <div class="product" data-category="party" data-name="Golden Dress">
+        <img src="pic7.jfif" alt="Golden Dress">
+        <h3>Golden Dress</h3>
+        <p>Rs. 7000</p>
+        <button onclick="addToCart('Golden Dress', 7000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Latest Dress">
+        <img src="cinderella vibes💙💙.jfif" alt="Latest Dress">
+        <h3>Latest Dress</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Latest Dress', 4800, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+     <div class="product" data-category="party" data-name="Golden Dress">
+        <img src="blue.jfif" alt="Golden Dress">
+        <h3>Blue Dress</h3>
+        <p>Rs. 7000</p>
+        <button onclick="addToCart('Golden Dress', 7000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Latest Dress">
+        <img src="✨💗.jfif" alt="Latest Dress">
+        <h3>Latest Dress</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Latest Dress', 4800, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+<div class="product" data-category="party" data-name="Golden Dress">
+        <img src="pin.jfif" alt="Golden Dress">
+        <h3>Pink Dress</h3>
+        <p>Rs. 7000</p>
+        <button onclick="addToCart('Golden Dress', 7000, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+    <div class="product" data-category="fancy" data-name="Latest Dress">
+        <img src="pi.jfif" alt="Latest Dress">
+        <h3>Latest Dress</h3>
+        <p>Rs. 4800</p>
+        <button onclick="addToCart('Latest Dress', 4800, this.closest('.product').querySelector('img').getAttribute('src'))">Add To Cart</button>
+    </div>
+
+
+    
+
+
+
+
+<p class="category-empty" id="categoryEmpty">Is category mein abhi products add nahi kiye gaye. Dresses ki pictures bhej dein, main yahin add kar dungi. ❤️</p>
+</section>
+
+
+
+
+<!-- FOOTER -->
+<footer>
+    <h2>Capri Collection ❤️</h2>
+    <p>Your Style, Your Beauty!</p>
+    <p>Thank You For Shopping With Us!</p>
+    <p>© 2026 Capri Collection. All Rights Reserved.</p>
+</footer>
+
+
+<!-- SHARED CART SCRIPT -->
+<script>
+(function () {
+  "use strict";
+  const CART_KEY = "cart";
+  function readCart() {
+    try {
+      const value = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch (e) { return []; }
+  }
+  function updateCartCount() {
+    const count = readCart().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+    document.querySelectorAll("[data-cart-count]").forEach(el => el.textContent = count);
+  }
+  window.addToCart = function (name, price, image) {
+    const cart = readCart();
+    const numericPrice = Number(price);
+    const found = cart.find(item => item.name === name && Number(item.price) === numericPrice && item.image === image);
+    if (found) found.quantity = (Number(found.quantity) || 0) + 1;
+    else cart.push({ name, price: numericPrice, quantity: 1, image: image || "" });
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+    let toast = document.getElementById("capriToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "capriToast";
+      toast.setAttribute("role", "status");
+      toast.style.cssText = "position:fixed;right:20px;bottom:20px;background:#373449;color:#fff;padding:13px 20px;border-radius:30px;z-index:99999;box-shadow:0 5px 20px #0003";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = name + " added to cart ✓";
+    toast.style.display = "block";
+    clearTimeout(window.capriToastTimer);
+    window.capriToastTimer = setTimeout(() => toast.style.display = "none", 2200);
+  };
+  window.toggleCategoryMenu = function () {
+    const menu = document.getElementById("categoryMenu");
+    const btn = document.querySelector(".menu-btn");
+    if (!menu || !btn) return;
+    menu.classList.toggle("show");
+    btn.setAttribute("aria-expanded", menu.classList.contains("show") ? "true" : "false");
+  };
+  window.showCategories = function (category, button) {
+    document.querySelectorAll(".category-list").forEach(function (list) {
+      list.style.display = "none";
+    });
+    const selected = document.getElementById(category);
+    if (selected) selected.style.display = "block";
+    document.querySelectorAll(".tab-btn").forEach(function (tab) {
+      tab.classList.remove("active");
+    });
+    if (button) button.classList.add("active");
+  };
+
+  document.addEventListener("click", function (event) {
+    const container = document.querySelector(".category-menu");
+    const menu = document.getElementById("categoryMenu");
+    const btn = document.querySelector(".category-menu .menu-btn");
+    if (container && menu && !container.contains(event.target)) {
+      menu.classList.remove("show");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
+  function filterProducts() {
+    const search = (document.getElementById("search")?.value || "").toLowerCase().trim();
+    const cat = document.getElementById("category")?.value || "all";
+    let visible = 0;
+    document.querySelectorAll("#products .product").forEach(p => {
+      const n = (p.dataset.name || "").toLowerCase();
+      const c = p.dataset.category || "";
+      const show = n.includes(search) && (cat === "all" || c === cat);
+      p.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    const empty = document.getElementById("categoryEmpty");
+    if (empty) empty.style.display = visible ? "none" : "block";
+  }
+  document.getElementById("search")?.addEventListener("input", filterProducts);
+  document.getElementById("category")?.addEventListener("change", filterProducts);
+  document.addEventListener("DOMContentLoaded", updateCartCount);
+  updateCartCount();
+  filterProducts();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

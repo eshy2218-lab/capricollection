@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View All Kids Collection | Capri Collection</title>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;color:#373449;background:#fffafd}
+header{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:15px 20px;padding:20px 5%;box-shadow:0 2px 10px #0001}
+header>div:first-child{flex:0 1 auto;min-width:0}
+.logo{font-family:Georgia,serif;font-size:32px;font-style:italic;font-weight:bold;color:#e85b8b}
+.logo span{color:#373449}
+.tagline{font-size:12px;color:#777;margin-top:5px}
+.category-menu{position:relative;display:inline-block;flex:0 0 auto;margin:0;order:2}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;vertical-align:middle;color:#b51e60;font-size:27px;border:1px solid #f0c4d4;border-radius:10px;background:#fff0f4;padding:5px 12px;cursor:pointer}
+.menu-options{display:none;position:absolute;top:50px;left:0;width:340px;max-width:min(90vw,340px);max-height:75vh;overflow:auto;background:#fff;border:1px solid #f0d8e2;border-radius:12px;box-shadow:0 8px 25px #0002;z-index:9999;padding:16px}
+.menu-options.show{display:block}
+.menu-tabs{display:flex;border-bottom:1px solid #ead9e0;margin-bottom:12px}
+.tab-btn{flex:1;background:#fff;border:0;border-bottom:3px solid transparent;padding:12px 8px;color:#373449;font-size:16px;font-weight:bold;cursor:pointer}
+.tab-btn.active{color:#b51e60;border-bottom-color:#b51e60}
+.category-list a{display:block;padding:11px 8px;color:#373449;text-decoration:none;font-size:15px;border-bottom:1px solid #f7e2ea}
+.category-list a:hover{background:#fff0f4;color:#b51e60}
+nav{display:flex;flex:1 1 auto;min-width:0;margin-left:auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;order:3}
+nav a{text-decoration:none;color:#373449;font-weight:bold}
+nav a:hover,nav a.active{color:#e85b8b}
+.cart-nav{display:inline-flex;align-items:center;gap:6px;background:#fff0f4;color:#b51e60!important;padding:9px 14px;border-radius:22px}
+.cart-nav b{background:#b51e60;color:#fff;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+@media(max-width:900px){header{padding:16px 4%}header nav{flex-basis:100%;justify-content:center;margin-left:0}}
+@media(max-width:550px){header{flex-direction:row;text-align:left;justify-content:space-between;align-items:center}header>div:first-child{text-align:left}header .category-menu{margin-left:auto}header nav{width:100%;flex-basis:100%;justify-content:center;gap:12px 15px}header .menu-options{left:auto;right:0}}
+@media(max-width:550px){.menu-options{left:auto;right:0;transform:none}}
+.page-banner{background:linear-gradient(120deg,#fff0f4,#f8c9dc);text-align:center;padding:55px 20px}
+.page-banner h1{font-family:Georgia,serif;font-size:42px;color:#373449;margin-bottom:12px}
+.page-banner h1 span{color:#b51e60}
+.page-banner p{color:#62596a;line-height:1.7}
+.collection{padding:42px 5%}
+.section-title{text-align:center;font-family:Georgia,serif;font-size:30px;margin-bottom:10px}
+.section-title span{color:#e85b8b}
+.section-subtitle{text-align:center;color:#777;margin-bottom:30px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{background:#fff;padding:12px;border-radius:15px;box-shadow:0 3px 15px #0001;text-align:center;transition:.3s}
+.product:hover{transform:translateY(-5px)}
+.product img{width:100%;height:285px;object-fit:cover;border-radius:12px;background:#fff0f4}
+.product h3{font-family:Georgia,serif;margin:13px 0 8px;font-size:18px}
+.price{color:#b51e60;font-weight:bold;margin-bottom:12px}
+.add-cart-btn{display:inline-block;background:#e85b8b;color:#fff;border:0;padding:11px 20px;border-radius:25px;font-weight:bold;cursor:pointer;transition:.2s}
+.add-cart-btn:hover{background:#b51e60;transform:translateY(-1px)}
+#cartNotice{min-height:20px;text-align:center;color:#b51e60;font-weight:bold;padding:8px}
+footer{text-align:center;background:linear-gradient(120deg,#fce4ef,#f4b5d0);padding:30px 15px;color:#b51e60;line-height:2;margin-top:35px}
+footer h2{font-family:Georgia,serif;font-size:30px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.page-banner h1{font-size:32px}.collection{padding:30px 3%}.products{gap:12px}.product{padding:8px}.product img{height:190px}.product h3{font-size:15px}}
+
+
+/* View All Kids slideshow */
+.kids-showcase{padding:45px 5% 55px;text-align:center}
+.kids-heading{font-family:Georgia,serif;font-size:34px;color:#373449;margin-bottom:10px}
+.kids-heading span{color:#b51e60}
+.kids-intro{color:#777;line-height:1.7;margin:0 auto 28px;max-width:650px}
+.slideshow{position:relative;max-width:1050px;margin:0 auto;overflow:hidden;border-radius:22px;background:#fff0f4;box-shadow:0 8px 25px #00000014}
+.slide{display:none;position:relative}
+.slide.active{display:block;animation:fade .8s}
+.slide img{display:block;width:100%;height:490px;object-fit:cover}
+.slide-caption{position:absolute;left:0;right:0;bottom:0;padding:24px 15px;background:linear-gradient(transparent,#241522bd);color:white;font-family:Georgia,serif;font-size:27px}
+.slide-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.slide-dot{width:11px;height:11px;border:0;border-radius:50%;background:#e9b4c8;cursor:pointer}
+.slide-dot.active{background:#b51e60;transform:scale(1.2)}
+.kids-note{margin-top:25px;color:#b51e60;font-family:Georgia,serif;font-size:20px}
+@keyframes fade{from{opacity:.45}to{opacity:1}}
+@media(max-width:650px){.kids-showcase{padding:32px 4%}.kids-heading{font-size:28px}.slide img{height:300px}.slide-caption{font-size:21px;padding:18px 10px}}
+
+
+/* Extra kids picture cards */
+.kids-gallery{padding:10px 5% 55px}
+.gallery-title{text-align:center;font-family:Georgia,serif;font-size:30px;color:#373449;margin:0 0 10px}
+.gallery-title span{color:#b51e60}
+.gallery-subtitle{text-align:center;color:#777;margin:0 auto 28px;line-height:1.6}
+.kids-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1200px;margin:0 auto}
+.kid-card{background:#fff;border:1px solid #f5dce6;border-radius:17px;padding:11px;text-align:center;box-shadow:0 4px 16px #0000000d;transition:transform .25s,box-shadow .25s}
+.kid-card:hover{transform:translateY(-6px);box-shadow:0 9px 22px #b51e6020}
+.kid-card img{width:100%;height:255px;display:block;object-fit:cover;border-radius:12px;background:#fff0f4}
+.kid-card h3{font-family:Georgia,serif;color:#373449;font-size:19px;margin:13px 5px 6px}
+.kid-card p{color:#8a7480;font-size:14px;line-height:1.5;margin:0 5px 8px}
+@media(max-width:900px){.kids-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kids-gallery{padding:5px 3% 38px}.kids-cards{gap:12px}.kid-card{padding:8px}.kid-card img{height:180px}.kid-card h3{font-size:16px}.kid-card p{font-size:12px}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Capri<span>Collection</span></div>
+    <div class="tagline">Trendy Looks . Everyday Comfort</div>
+  </div>
+
+  <div class="category-menu">
+    <button class="menu-btn" type="button" aria-label="Open dress categories" aria-expanded="false" onclick="toggleCategoryMenu()">☰</button>
+    <div class="menu-options" id="categoryMenu">
+      <div class="menu-tabs">
+        <button class="tab-btn" type="button" onclick="showCategories('women', this)">WOMEN</button>
+        <button class="tab-btn active" type="button" onclick="showCategories('kids', this)">KIDS</button>
+      </div>
+      <div class="category-list" id="women" style="display:none;">
+        <a href="shop.html">All Dresses</a>
+        <a href="Newarrival.html">New Arrival</a>
+        <a href="casual.html">Casual</a>
+        <a href="Formal.html">Formal</a>
+        <a href="laawn.html">Lawn</a>
+        <a href="Party wear (1).html">Party Wear</a>
+        <a href="fancydre.html">Fancy</a>
+        <a href="winter.html">Winter</a>
+        <a href="top jeans.html">Tops</a>
+      </div>
+      <div class="category-list" id="kids">
+        <a href="boys.html">Boys</a>
+        <a href="girls.html">Girls</a>
+        <a href="kidswinter.html">Kids Winter</a>
+        <a href="kidscasual.html">Kids Casual</a>
+        <a href="kidsparty.html">Kids Party Wear</a>
+        <a href="cart.html">View All Kids</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="shop.html">Shop</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="about.html">About Us</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="gallery.html">Gallery</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="contact.html">Contact</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    <a class="cart-nav" href="cart.html">Cart 🛍️ <b data-cart-count>0</b></a>
+  </nav>
+</header>
+
+<section class="page-banner">
+  <h1>View All <span>Kids Collection</span> 💗</h1>
+  <p>Little styles, big smiles! Explore our lovely boys and girls collection.<br>Made with love by Capri Collection.</p>
+</section>
+
+<main class="kids-showcase">
+  <h2 class="kids-heading">Our Little <span>Stars</span> ✨</h2>
+  <p class="kids-intro">A beautiful collection of adorable outfits for every little moment.</p>
+
+  <div class="slideshow" aria-label="Kids collection picture slideshow">
+    <div class="slide active">
+      <img src="sfdg.jfif" alt="Kids collection picture 1">
+      <div class="slide-caption">Little Boys Collection 💙</div>
+    </div>
+    <div class="slide">
+      <img src="sf (2).jfif" alt="Kids collection picture 2">
+      <div class="slide-caption">Pretty Girls Collection 🌸</div>
+    </div>
+    <div class="slide">
+      <img src="sf.jfif" alt="Kids collection picture 3">
+      <div class="slide-caption">Cute Styles for Little Ones 💕</div>
+    </div>
+    <div class="slide">
+      <img src="k (26).jfif" alt="Kids collection picture 4">
+      <div class="slide-caption">Sweet Memories, Lovely Fashion ✨</div>
+    </div>
+  </div>
+
+  <div class="slide-dots" aria-label="Slideshow navigation">
+    <button class="slide-dot active" type="button" aria-label="Show picture 1" onclick="showSlide(0)"></button>
+    <button class="slide-dot" type="button" aria-label="Show picture 2" onclick="showSlide(1)"></button>
+    <button class="slide-dot" type="button" aria-label="Show picture 3" onclick="showSlide(2)"></button>
+    <button class="slide-dot" type="button" aria-label="Show picture 4" onclick="showSlide(3)"></button>
+  </div>
+
+  <p class="kids-note">Little Fashion, Endless Happiness ❤️</p>
+</main>
+
+
+<section class="kids-gallery">
+  <h2 class="gallery-title">Explore Our <span>Kids Gallery</span> 💕</h2>
+  <p class="gallery-subtitle">More lovely looks for our little stars</p>
+
+  <div class="kids-cards">
+    <div class="kid-card">
+      <img src="sfdg.jfif" alt="Boys collection picture">
+      <h3>Little Boys</h3>
+      <p>Smart and comfy little looks</p>
+    </div>
+    <div class="kid-card">
+      <img src="saf.jfif" alt="Girls collection picture">
+      <h3>Pretty Girl</h3>
+      <p>Lovely styles for every day</p>
+    </div>
+    <div class="kid-card">
+      <img src="sf (2).jfif" alt="Kids casual outfits">
+      <h3>Casual Collection</h3>
+      <p>Easy outfits for happy days</p>
+    </div>
+    <div class="kid-card">
+      <img src="Shop at Ziva.jfif" alt="Kids party outfits">
+      <h3>Party Wear</h3>
+      <p>Special looks for special moments</p>
+    </div>
+    <div class="kid-card">
+      <img src="sdgj.jfif" alt="Kids traditional outfits">
+      <h3>Traditional Wear</h3>
+      <p>Beautiful festive outfits</p>
+    </div>
+    <div class="kid-card">
+      <img src="k (4).jfif" alt="Kids winter outfits">
+      <h3>Winter Collection</h3>
+      <p>Warm, cozy and adorable</p>
+    </div>
+    <div class="kid-card">
+      <img src="k (8).jfif" alt="Kids fashion look">
+      <h3>Mini Fashion</h3>
+      <p>Charming styles for little stars</p>
+    </div>
+    <div class="kid-card">
+      <img src="k (22).jfif" alt="Kids special collection">
+      <h3>Special Picks</h3>
+      <p>Our sweetest collection</p>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <h2>Capri Collection ❤️</h2>
+  <p>Your Style, Your Beauty!</p>
+  <p>Trendy Looks . Everyday Comfort</p>
+  <p>Thank You For Visiting Us!</p>
+  <p>© 2026 Capri Collection. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".slide-dot");
+
+function showSlide(index) {
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+  currentSlide = index;
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+}
+
+setInterval(() => {
+  showSlide((currentSlide + 1) % slides.length);
+}, 3000);
+</script>
+
+</body>
+</html>
